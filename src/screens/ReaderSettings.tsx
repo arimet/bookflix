@@ -14,9 +14,10 @@ type SettingsProps = {
   onBook: (changes: BookSetting) => void // reopens the book
   text?: boolean // a book with text: its line height can be set
   onReload: () => void // opens the book again where it is, for a page that did not show
+  rotationRefused?: boolean // the device would not lock the rotation
 }
 
-export function ReaderSettings({ open, onClose, layout, onLayout, direction, flow, onBook, text = true, onReload }: SettingsProps) {
+export function ReaderSettings({ open, onClose, layout, onLayout, direction, flow, onBook, text = true, onReload, rotationRefused }: SettingsProps) {
   return (
     <Shell title="Réglages" open={open} onClose={onClose} size="md">
       <Stack gap="2" mb="6">
@@ -73,6 +74,23 @@ export function ReaderSettings({ open, onClose, layout, onLayout, direction, flo
         <Button variant={direction === 'rtl' ? 'solid' : 'outline'} onClick={() => onBook({ direction: 'rtl' })}>
           Droite → gauche (manga)
         </Button>
+      </Stack>
+      <Stack gap="2" mt="6">
+        <Text fontWeight="semibold">Rotation de l'écran</Text>
+        <Flex gap="2">
+          <Button flex="1" variant={layout.lockRotation ? 'outline' : 'solid'} onClick={() => onLayout({ lockRotation: false })}>
+            Libre
+          </Button>
+          <Button flex="1" variant={layout.lockRotation ? 'solid' : 'outline'} onClick={() => onLayout({ lockRotation: true })}>
+            Bloquée
+          </Button>
+        </Flex>
+        {rotationRefused && (
+          <Text fontSize="sm" color="fg.muted">
+            Cet appareil ne laisse pas Bookflix bloquer la rotation. Sur iPhone et iPad : Centre de contrôle, puis le cadenas
+            de rotation. Sur Android, depuis l'app installée sur l'écran d'accueil.
+          </Text>
+        )}
       </Stack>
       <Stack gap="2" mt="6">
         <Text fontWeight="semibold">Un souci d'affichage ?</Text>

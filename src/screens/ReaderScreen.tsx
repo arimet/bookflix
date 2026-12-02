@@ -14,6 +14,7 @@ import { bookSetting, cachedBookSettings, defaultDirection, loadBookSettings, se
 import { columnWidth, themeBg, useLayout } from './readerLayout'
 import { ComicStrip } from './ComicStrip'
 import { ReaderSettings } from './ReaderSettings'
+import { useRotationLock } from '../reader/orientation'
 import { positionRecorder } from '../sync/positionRecorder'
 import { deviceName, flushPending, localProgress, recordProgress } from '../sync/progress'
 
@@ -70,6 +71,7 @@ function BookReader({ book, next, setting, profileId, onBack, onError, onReopen 
   // One page at a time unless the reader picks two in the Layout menu.
   const [settings, setSettings] = useState<ReactReaderSettings>(() => ({ spreadMode: 'never', ...JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') }))
   const [layout, changeLayout] = useLayout()
+  const rotationRefused = useRotationLock(layout.lockRotation, () => changeLayout({ lockRotation: false }))
 
   useEffect(() => {
     reader?.settings.update({ lineHeight: layout.lineHeight })
@@ -242,7 +244,7 @@ function BookReader({ book, next, setting, profileId, onBack, onError, onReopen 
       </Box>
       {DEBUG && <DebugLog reader={reader} />}
       <ReaderSettings open={menuOpen} onClose={() => setMenuOpen(false)} layout={layout} onLayout={changeLayout}
-        direction={direction} flow={flow} onBook={changeBook} onReload={onReopen} />
+        direction={direction} flow={flow} onBook={changeBook} onReload={onReopen} rotationRefused={rotationRefused} />
     </Box>
   )
 }

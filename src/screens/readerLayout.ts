@@ -3,10 +3,10 @@ import { useState } from 'react'
 const LAYOUT_KEY = 'bookflix.readerLayout'
 
 // The page sits in a centred column of `width` rem; at FULL_WIDTH it takes the whole screen.
-// lineHeight 'publisher' keeps the book's own spacing.
+// lineHeight 'publisher' keeps the book's own spacing. lockRotation: the screen does not turn while reading.
 type ReaderTheme = 'night' | 'sepia' | 'bright'
-export type Layout = { width: number; lineHeight: number | 'publisher'; theme: ReaderTheme }
-const DEFAULT_LAYOUT: Layout = { width: 52, lineHeight: 'publisher', theme: 'night' }
+export type Layout = { width: number; lineHeight: number | 'publisher'; theme: ReaderTheme; lockRotation: boolean }
+const DEFAULT_LAYOUT: Layout = { width: 52, lineHeight: 'publisher', theme: 'night', lockRotation: false }
 export const THEMES: { theme: ReaderTheme; label: string; bg: string }[] = [
   { theme: 'bright', label: 'Clair', bg: '#ffffff' },
   { theme: 'sepia', label: 'Sépia', bg: '#eaddc5' },

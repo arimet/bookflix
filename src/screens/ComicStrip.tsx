@@ -13,6 +13,7 @@ import { defaultDirection, setBookSetting, type BookSetting, type Direction } fr
 import { deviceName, flushPending, localProgress, recordProgress } from '../sync/progress'
 import { columnWidth, themeBg, useLayout } from './readerLayout'
 import { ReaderSettings } from './ReaderSettings'
+import { useRotationLock } from '../reader/orientation'
 import { useStripZoom } from './useStripZoom'
 
 // Pages are fetched when they come within AHEAD of the screen, and let go past BEHIND: a comic page is a big image.
@@ -45,6 +46,7 @@ type Props = { book: Book; next?: Book; setting: BookSetting; profileId: string;
 // fetched ahead as the scroll goes.
 export function ComicStrip({ book, next, setting, profileId, onBack, onError, onReopen }: Props) {
   const [layout, changeLayout] = useLayout()
+  const rotationRefused = useRotationLock(layout.lockRotation, () => changeLayout({ lockRotation: false }))
   const [comic, setComic] = useState<Comic>()
   const [failed, setFailed] = useState<string>()
   const [urls, setUrls] = useState<Record<number, string>>({})
@@ -265,7 +267,7 @@ export function ComicStrip({ book, next, setting, profileId, onBack, onError, on
       )}
       {next && atEnd && !nextDismissed && <NextVolume book={next} onClose={() => setNextDismissed(true)} />}
       <ReaderSettings open={settingsOpen} onClose={() => setSettingsOpen(false)} layout={layout} onLayout={changeLayout}
-        direction={comic?.direction} flow={{ flow: 'scroll', scrollOnly: false }} onBook={changeBook} text={false} onReload={onReopen} />
+        direction={comic?.direction} flow={{ flow: 'scroll', scrollOnly: false }} onBook={changeBook} text={false} onReload={onReopen} rotationRefused={rotationRefused} />
     </Box>
   )
 }

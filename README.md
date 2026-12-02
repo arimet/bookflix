@@ -50,6 +50,8 @@ for what Bookflix reads and writes.
 - Right-to-left reading for manga, and page by page or scrolling down (webtoons), set per book; a volume not set yet
   reads the way the last volume read of its series did.
 - A long swipe up closes a book read page by page, as with a photo on iPhone.
+- An option keeps the screen from turning while reading, where the device lets a web app lock it (Android, from the
+  installed app); on iPhone and iPad, Safari does not, and the reader points to the rotation lock of the Control Center.
 - On the last page of a volume, the next one of the series is offered.
 - Comics not on the device are read page by page from Dropbox, without waiting for the whole file.
 - Download volumes to read offline; the app itself works offline once installed.
